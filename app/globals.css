@@ -28,3 +28,27 @@ body {
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
+
+/* Shared form-input style used across settings page */
+.field-input {
+  width: 100%;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  padding: 0.625rem 1rem;
+  font-size: 0.875rem;
+  color: #1e293b;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+.field-input:focus {
+  border-color: #22c55e;
+}
+:root.dark .field-input {
+  background-color: rgb(39 39 42 / 0.8);
+  border-color: rgb(63 63 70 / 0.6);
+  color: #e4e4e7;
+}
+:root.dark .field-input:focus {
+  border-color: #22c55e;
+}
