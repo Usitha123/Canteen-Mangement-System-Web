@@ -15,8 +15,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Daycare Management System",
-  description: "A bilingual daycare management platform",
+  title: "Meal Mate",
+  description: "A bilingual Canteen management platform",
 };
 
 export default function RootLayout({

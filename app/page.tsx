@@ -76,7 +76,7 @@ export default function LoginForm() {
 
   return (
     <div className="relative flex items-center justify-center min-h-screen overflow-hidden">
-      {/* Full Screen Background Image */}
+      {/* Background Image */}
       <Image
         src={backgroundImage}
         alt="Meal Mate Background"
@@ -85,12 +85,13 @@ export default function LoginForm() {
         className="object-cover"
       />
 
-      {/* Overlay */}
+      {/* Dark Overlay */}
       <div className="absolute inset-0 bg-black/50 z-10" />
 
       {/* Login Card */}
       <div className="relative z-20 w-full max-w-md p-8 mx-4 bg-white rounded-2xl shadow-2xl">
-        <h2 className="mb-2 text-4xl font-bold text-center text-orange-500">
+        {/* Title */}
+        <h2 className="mb-2 text-lg font-bold text-center text-green-600 dark:text-green-500">
           Meal Mate
         </h2>
 
@@ -98,6 +99,7 @@ export default function LoginForm() {
           Canteen Management System
         </p>
 
+        {/* Error Message */}
         {errorMsg && (
           <div className="p-3 mb-4 text-sm text-red-600 bg-red-100 border border-red-200 rounded-lg">
             {errorMsg}
@@ -121,7 +123,7 @@ export default function LoginForm() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              className="w-full px-4 py-3 text-gray-700 border rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
+              className="w-full px-4 py-3 text-gray-700 border rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-green-500"
             />
           </div>
 
@@ -142,19 +144,15 @@ export default function LoginForm() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
-                className="w-full px-4 py-3 pr-12 text-gray-700 border rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
+                className="w-full px-4 py-3 pr-12 text-gray-700 border rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-green-500"
               />
 
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute inset-y-0 flex items-center text-gray-500 right-3"
+                className="absolute inset-y-0 right-3 flex items-center text-gray-500"
               >
-                {showPassword ? (
-                  <EyeOff size={20} />
-                ) : (
-                  <Eye size={20} />
-                )}
+                {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
               </button>
             </div>
           </div>
@@ -163,17 +161,17 @@ export default function LoginForm() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3 mt-2 font-semibold text-white transition bg-orange-500 rounded-lg hover:bg-orange-600 disabled:opacity-50"
+            className="w-full py-3 mt-2 font-semibold text-white transition bg-green-600 rounded-lg hover:bg-green-700 disabled:opacity-50"
           >
             {loading ? "Logging in..." : "Login"}
           </button>
 
           {/* Forgot Password */}
           <div className="mt-5 text-sm text-center text-gray-600">
-            Forgot Password ?{" "}
+            Forgot Password?{" "}
             <Link
               href="/forgot_password"
-              className="font-semibold text-orange-500 hover:text-orange-600"
+              className="text-lg font-bold text-green-600 dark:text-green-500 hover:text-green-700"
             >
               Click here
             </Link>

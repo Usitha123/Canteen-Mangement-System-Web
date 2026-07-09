@@ -19,11 +19,16 @@ interface SidebarProps {
 export default function Sidebar({ isOpen, onClose }: SidebarProps) {
   const pathname = usePathname();
 
-  const menuItems = [
+  const mainMenuItems = [
     { href: "/admindashboard", label: "Dashboard", icon: LayoutDashboard },
     { href: "/admindashboard/users", label: "Users", icon: Users },
     { href: "/admindashboard/canteens", label: "Canteens", icon: Store },
+    { href: "/admindashboard/meals", label: "Meals", icon: Store },
     { href: "/admindashboard/orders", label: "Orders", icon: ShoppingCart },
+       { href: "/admindashboard/cashiers", label: "Cashiers", icon: Store },
+  ];
+
+  const bottomMenuItems = [
     { href: "/admindashboard/settings", label: "Settings", icon: Settings },
   ];
 
@@ -64,9 +69,53 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
         </button>
       </div>
 
-      {/* Navigation */}
+      {/* Navigation - Main items */}
+      <nav className="flex-1 space-y-2">
+        {mainMenuItems.map((item) => {
+          const Icon = item.icon;
+          const isActive = pathname === item.href;
+
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              onClick={onClose}
+              className={`
+                flex items-center
+                px-4 py-3
+                rounded-xl
+                transition-all duration-200
+                ${isActive
+                  ? "bg-green-500 text-white shadow-md"
+                  : "text-slate-600 dark:text-zinc-400 hover:bg-slate-100 dark:hover:bg-zinc-800 hover:text-green-600"
+                }
+              `}
+            >
+              {/* Fixed icon width */}
+              <div className="w-8 flex justify-center flex-shrink-0">
+                <Icon
+                  size={20}
+                  className={
+                    isActive
+                      ? "text-white"
+                      : "text-slate-400 dark:text-zinc-500"
+                  }
+                />
+              </div>
+
+              {/* Space between icon and text */}
+              <span className="ml-4 font-medium">{item.label}</span>
+            </Link>
+          );
+        })}
+      </nav>
+
+      {/* Divider */}
+      <div className="my-2 border-t border-slate-200 dark:border-zinc-800" />
+
+      {/* Bottom section - Settings */}
       <nav className="space-y-2">
-        {menuItems.map((item) => {
+        {bottomMenuItems.map((item) => {
           const Icon = item.icon;
           const isActive = pathname === item.href;
 
